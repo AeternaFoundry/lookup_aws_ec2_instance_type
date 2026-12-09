@@ -5,11 +5,16 @@ Required:
     - instance_type
 Optional:
     - region
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     instance_type = string
     region        = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
 }
 
